@@ -2,69 +2,135 @@ window.membershipContent = {
   // Add each finished clip and optional poster here. Empty sources never start a timer.
   features: [
     { id: "direction", title: "Định hướng kênh", description: "Nhận bản định hướng xây kênh dựa trên mục tiêu, chất liệu nội dung, thế mạnh, sản phẩm hoặc dịch vụ và nguồn lực của bạn.", icon: "i-up-right", video: null, poster: null },
-    { id: "livestream", title: "Livestream kín cho Membership", description: "Tham gia livestream kín, cập nhật kiến thức và trao đổi cùng Duy Muối.", icon: "i-video", video: "assets/feature-livestream.mp4", poster: "assets/feature-livestream-poster.jpg" },
-    { id: "replays", title: "Xem lại live bất cứ lúc nào", description: "Xem lại các buổi livestream trong thời gian là thành viên.", icon: "i-video", video: "assets/feature-replays.mp4", poster: "assets/feature-replays-poster.jpg" },
-    { id: "courses", title: "Khóa học", description: "Học kiến thức nền tảng và cách triển khai video theo nhu cầu của bạn.", icon: "i-book", video: "assets/feature-courses.mp4", poster: "assets/feature-courses-poster.jpg" },
-    { id: "discussion", title: "Hỏi đáp - Thảo luận", description: "Đặt câu hỏi để đội ngũ MakeViral.Pro giải đáp vướng mắc khi học, xây kênh và làm nội dung.", icon: "i-message", video: "assets/feature-discussion.mp4", poster: "assets/feature-discussion-poster.jpg" },
-    { id: "resources", title: "Tài nguyên sáng tạo", description: "Tham khảo tài liệu và biểu mẫu để chuẩn bị ý tưởng, kế hoạch và nội dung.", icon: "i-file", video: "assets/feature-resources.mp4", poster: "assets/feature-resources-poster.jpg" },
-    { id: "news", title: "Tin tức độc quyền", description: "Theo dõi các cập nhật dành riêng cho thành viên trong cộng đồng.", icon: "i-calendar", video: "assets/feature-news.mp4", poster: "assets/feature-news-poster.jpg" }
+    { id: "livestream", title: "Livestream kín cho Membership", description: "Tham gia livestream kín, cập nhật kiến thức và trao đổi cùng Duy Muối.", icon: "i-video", video: "assets/feature-livestream.mp4", poster: "assets/feature-livestream-first-frame.jpg" },
+    { id: "replays", title: "Xem lại live bất cứ lúc nào", description: "Xem lại các buổi livestream trong thời gian là thành viên.", icon: "i-video", video: "assets/feature-replays.mp4", poster: "assets/feature-replays-first-frame.jpg" },
+    { id: "courses", title: "Khóa học", description: "Học kiến thức nền tảng và cách triển khai video theo nhu cầu của bạn.", icon: "i-book", video: "assets/feature-courses.mp4", poster: "assets/feature-courses-first-frame.jpg" },
+    { id: "discussion", title: "Hỏi đáp - Thảo luận", description: "Đặt câu hỏi để đội ngũ MakeViral.Pro giải đáp vướng mắc khi học, xây kênh và làm nội dung.", icon: "i-message", video: "assets/feature-discussion.mp4", poster: "assets/feature-discussion-first-frame.jpg" },
+    { id: "resources", title: "Tài nguyên sáng tạo", description: "Tham khảo tài liệu và biểu mẫu để chuẩn bị ý tưởng, kế hoạch và nội dung.", icon: "i-file", video: "assets/feature-resources.mp4", poster: "assets/feature-resources-first-frame.jpg" },
+    { id: "news", title: "Tin tức độc quyền", description: "Theo dõi các cập nhật dành riêng cho thành viên trong cộng đồng.", icon: "i-calendar", video: "assets/feature-news.mp4", poster: "assets/feature-news-first-frame.jpg" }
   ],
   stories: [
     {
-      label: "Bắt đầu làm video",
-      title: "Từ bí ý tưởng đến chủ động làm video",
-      context: "Case minh họa · số liệu chờ xác minh",
-      before: "Muốn chia sẻ kiến thức nhưng không biết bắt đầu video thế nào. Nội dung rời rạc, khó duy trì sau vài bài đầu.",
-      after: "Xác định nhóm chủ đề phù hợp, chuẩn bị ý tưởng trước khi quay và chủ động duy trì việc đăng video.",
-      beforeMetric: "300",
-      afterMetric: "3.200",
-      metricLabel: "Lượt xem trung bình / video",
-      result: "Trong tình huống minh họa, video có chủ đề rõ ràng hơn và bắt đầu tiếp cận thêm người xem phù hợp.",
-      image: "./assets/tiktok-channel-illustration.webp",
-      imageAlt: "Ảnh kênh TikTok Duy Muối minh họa giao diện; không phải dữ liệu của case",
-      review: true
+      "label": "Chân gà sốt Thái",
+      "name": "Chân gà sốt Thái 321 Lĩnh Nam",
+      "title": "Từ quán nhỏ đến video 21,5 triệu lượt xem",
+      "before": "Quán chân gà nhỏ ở Lĩnh Nam chưa từng có video viral và chưa hiểu vì sao có video lên, có video không.",
+      "after": "Tự áp dụng góc quay POV đôi tay làm chân gà, ghi lại tương tác với khách thật. Mở đầu gọi đúng địa danh, đúng tệp khách và đưa địa chỉ vào tên kênh, bio.",
+      "metrics": [
+        {
+          "label": "Video nổi bật",
+          "value": "21,5 triệu",
+          "unit": "lượt xem"
+        },
+        {
+          "label": "Người theo dõi",
+          "value": "23K",
+          "unit": "trên TikTok"
+        }
+      ],
+      "result": "Chủ quán chia sẻ đã mở thêm cơ sở thứ hai ở cổng sau Đại học Thủy Lợi sau 5 tháng học MBS.",
+      "platform": "TikTok",
+      "profileUrl": "https://www.tiktok.com/@chaga321linhnam",
+      "beforeImage": null,
+      "afterImage": null
     },
     {
-      label: "Duy trì lịch đăng",
-      title: "Từ đăng ngẫu hứng đến có kế hoạch nội dung",
-      context: "Case minh họa · số liệu chờ xác minh",
-      before: "Có nhiều ý tưởng nhưng chưa sắp xếp được thời gian thực hiện. Việc đăng video dễ bị gián đoạn khi công việc bận rộn.",
-      after: "Sắp xếp ý tưởng thành các tuyến nội dung, chuẩn bị lịch thực hiện và chọn nhịp đăng phù hợp với công việc của mình.",
-      beforeMetric: "2",
-      afterMetric: "12",
-      metricLabel: "Video xuất bản / tháng",
-      result: "Trong tình huống minh họa, lịch đăng trở nên đều đặn nhờ chuẩn bị ý tưởng và quay theo kế hoạch.",
-      image: "./assets/tiktok-channel-illustration.webp",
-      imageAlt: "Ảnh kênh TikTok Duy Muối minh họa giao diện; không phải dữ liệu của case",
-      review: true
+      "label": "My đi makeup",
+      "name": "My đi makeup",
+      "title": "Video 4,8 triệu lượt xem, khách tìm đến tiệm",
+      "before": "Theo dõi Duy Muối và tự áp dụng kiến thức vào dịch vụ makeup trước khi tham gia MBS tháng 10/2026.",
+      "after": "Quay quá trình tư vấn, makeup và kết quả của khách thật; lặp lại format qua series “100 vị khách hàng”, “Makeup cô đồng”. Khi vào MBS, được hướng dẫn thêm cách giới thiệu dịch vụ an toàn trên nền tảng.",
+      "metrics": [
+        {
+          "label": "Video nổi bật",
+          "value": "4,8 triệu",
+          "unit": "lượt xem"
+        },
+        {
+          "label": "Người theo dõi",
+          "value": "12,7K",
+          "unit": "trên TikTok"
+        }
+      ],
+      "result": "Có khách tới tiệm, nhắn tin tư vấn và đặt lịch từ TikTok. Phần lớn kết quả đến từ việc học và tự áp dụng trước khi vào MBS.",
+      "platform": "TikTok",
+      "profileUrl": "https://www.tiktok.com/@my.dimakeup",
+      "beforeImage": null,
+      "afterImage": null
     },
     {
-      label: "Cải thiện cách kể",
-      title: "Nhìn lại video để biết cần điều chỉnh ở đâu",
-      context: "Case minh họa · số liệu chờ xác minh",
-      before: "Đã đăng video nhưng chưa biết cách đánh giá phần mở đầu và triển khai câu chuyện. Mỗi lần sửa vẫn chủ yếu dựa vào cảm giác.",
-      after: "Xem lại cách mở đầu, chọn ý chính và thử những cách triển khai khác nhau để nội dung rõ ràng, dễ theo dõi hơn.",
-      beforeMetric: "800",
-      afterMetric: "6.500",
-      metricLabel: "Lượt xem trung bình / video",
-      result: "Trong tình huống minh họa, những lần thử cách mở đầu và kể chuyện giúp tìm ra hướng nội dung thu hút hơn.",
-      image: "./assets/tiktok-channel-illustration.webp",
-      imageAlt: "Ảnh kênh TikTok Duy Muối minh họa giao diện; không phải dữ liệu của case",
-      review: true
+      "label": "Phạm Phương",
+      "name": "Phạm Phương",
+      "title": "Từ vài trăm lượt xem đến đúng khách coaching",
+      "before": "Làm nhiều kênh với nội dung tập luyện, nấu ăn và chuyện cá nhân còn lộn xộn. Video chỉ vài trăm lượt xem; cầu toàn nên khó đăng đều và chưa có hướng thu hút khách coaching.",
+      "after": "Được Team định hướng chọn Facebook cá nhân làm kênh chính. Tập trung ba tuyến nội dung: ăn uống dễ duy trì, hướng dẫn tập và câu chuyện của Phương cùng học viên.",
+      "metrics": [
+        {
+          "label": "Video nổi bật",
+          "value": "1,8 triệu",
+          "unit": "lượt xem"
+        },
+        {
+          "label": "Người theo dõi",
+          "value": "10K",
+          "unit": "trên Facebook"
+        }
+      ],
+      "result": "Nhận inbox đúng tệp khách coaching và được nhãn hàng chủ động gửi sản phẩm. Nhiều video khác đạt 119K–284K lượt xem.",
+      "platform": "Facebook",
+      "profileUrl": "https://www.facebook.com/pham.phuong.856935",
+      "beforeImage": null,
+      "afterImage": null
     },
     {
-      label: "Định hướng cho kênh",
-      title: "Kết nối nội dung với mục tiêu của kênh",
-      context: "Case minh họa · số liệu chờ xác minh",
-      before: "Muốn xây thương hiệu hoặc giới thiệu sản phẩm nhưng chưa xác định rõ người xem và nội dung nên tập trung.",
-      after: "Làm rõ nhóm người xem, lựa chọn chủ đề từ thế mạnh của bản thân và kết nối từng video với mục tiêu của kênh.",
-      beforeMetric: "320",
-      afterMetric: "1.800",
-      metricLabel: "Người theo dõi kênh",
-      result: "Trong tình huống minh họa, kênh xây được nhóm người theo dõi quan tâm đến cùng một chủ đề.",
-      image: "./assets/tiktok-channel-illustration.webp",
-      imageAlt: "Ảnh kênh TikTok Duy Muối minh họa giao diện; không phải dữ liệu của case",
-      review: true
+      "label": "Ông chú bán thịt",
+      "name": "Ông chú bán thịt",
+      "title": "Từ 4,3K lên 33,3K người theo dõi trong 3 tháng",
+      "before": "Anh Tuấn lập kênh cho chú ruột. Sau hơn 10 video POV bán thịt, kênh có 4,3K người theo dõi nhưng chưa rõ nên bán gì và kiếm tiền từ kênh ra sao.",
+      "after": "Tập trung kinh nghiệm chọn thịt từ công việc thực tế, nhân bản nội dung có tín hiệu tốt và tối ưu bio. Team gợi ý hướng sản phẩm đóng gói như thịt sấy, ruốc, đồ chế biến sẵn.",
+      "metrics": [
+        {
+          "label": "Hai video đạt",
+          "value": "1,6 triệu",
+          "unit": "lượt xem mỗi video"
+        },
+        {
+          "label": "Người theo dõi",
+          "value": "33,3K",
+          "unit": "từ mốc 4,3K ban đầu"
+        }
+      ],
+      "result": "Sau một tháng, kênh đạt 18.200 người theo dõi; mốc cập nhật là 33,3K. Các video gần đây đạt khoảng 24K–183K lượt xem.",
+      "platform": "TikTok",
+      "profileUrl": "https://www.tiktok.com/@ongchubanthit",
+      "beforeImage": null,
+      "afterImage": null
+    },
+    {
+      "label": "Ngọc Liên nuôi chó mèo",
+      "name": "Ngọc Liên nuôi chó mèo",
+      "title": "Từ chưa chơi TikTok đến video 1,1 triệu lượt xem",
+      "before": "Trước khi học Xóa Mù, chưa chơi TikTok. Ban đầu chủ yếu đăng cảnh thú cưng dễ thương và nội dung spa chung chung, với vài trăm đến vài nghìn lượt xem.",
+      "after": "Kể theo bốn lớp: pet gặp vấn đề gì, chủ lo gì, spa xử lý ra sao và kết quả. Lặp lại quy trình với tình huống mới; tách kênh cá nhân kể chuyện đàn thú cưng để dẫn về kênh spa.",
+      "metrics": [
+        {
+          "label": "Video kênh cá nhân",
+          "value": "1,1 triệu",
+          "unit": "lượt xem"
+        },
+        {
+          "label": "Người theo dõi",
+          "value": "4.169",
+          "unit": "ở kênh cá nhân"
+        }
+      ],
+      "result": "Bắt đầu nhận lời mời booking từ nhãn hàng. Kênh spa có video đạt 251K và 149K lượt xem, với 1.263 người theo dõi.",
+      "platform": "TikTok",
+      "profileUrl": "https://www.tiktok.com/@ngocliennuoichomeo",
+      "secondaryProfileUrl": "https://www.tiktok.com/@culinthebijou",
+      "secondaryProfileLabel": "Xem kênh spa Bijou Pet Salon",
+      "beforeImage": null,
+      "afterImage": null
     }
   ],
   faq: [

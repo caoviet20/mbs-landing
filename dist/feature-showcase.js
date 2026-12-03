@@ -24,6 +24,7 @@
     let scrollTarget = null;
     let slider = null;
     let dragging = false;
+    let nearViewport = false;
     const railLayout = () => carousel || mobile.matches;
 
     function element(tag, className, text) {
@@ -104,7 +105,24 @@
       return item.visible && (carousel || index === active) && !document.hidden && !reducedMotion.matches;
     }
 
+    function prepareVideo(item) {
+      if (!item?.video || item.video.hasAttribute("src")) return;
+      item.video.preload = "auto";
+      item.video.src = item.feature.video;
+      item.video.load();
+      item.message.textContent = "Đang tải video…";
+    }
+
+    function warmNearby() {
+      const connection = navigator.connection;
+      if (!nearViewport || document.hidden || reducedMotion.matches || connection?.saveData ||
+          ["slow-2g", "2g"].includes(connection?.effectiveType)) return;
+      prepareVideo(items[active]);
+      prepareVideo(items[active + 1] || items[active - 1]);
+    }
+
     function syncPlayback() {
+      warmNearby();
       items.forEach((item, index) => {
         const video = item.video;
         if (!video) return;
@@ -114,10 +132,7 @@
           video.pause();
           return;
         }
-        if (!video.hasAttribute("src")) {
-          video.src = item.feature.video;
-          item.message.textContent = "Đang tải video…";
-        }
+        prepareVideo(item);
         if (video.error || item.playPending || !video.paused) return;
         const request = ++item.playRequest;
         item.playPending = true;
@@ -248,6 +263,11 @@
     });
     document.addEventListener("visibilitychange", syncPlayback);
     if ("IntersectionObserver" in window) {
+      const preloadObserver = new IntersectionObserver(entries => {
+        nearViewport = entries[0].isIntersecting;
+        warmNearby();
+      }, { rootMargin: "600px 0px", threshold: 0 });
+      preloadObserver.observe(root);
       const observer = new IntersectionObserver(entries => {
         for (const entry of entries) {
           const item = items.find(item => item.media === entry.target);
@@ -258,6 +278,8 @@
       items.forEach(item => observer.observe(item.media));
     } else {
       const updateVisible = () => {
+        const bounds = root.getBoundingClientRect();
+        nearViewport = bounds.bottom >= -600 && bounds.top <= innerHeight + 600;
         const clip = rail.getBoundingClientRect();
         items.forEach(item => {
           const rect = item.media.getBoundingClientRect();

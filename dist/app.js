@@ -190,21 +190,24 @@ setupComparisonControls();
 const stories = content && Array.isArray(content.stories) ? content.stories : [];
 const storySelectors = $("#story-selectors");
 const storyTitle = $("#story-title");
-const storyContext = $("#story-context");
-const storyReviewNote = $("#story-review-note");
 const storyBeforeCopy = $("#story-before-copy");
 const storyAfterCopy = $("#story-after-copy");
-const storyBeforeMetric = $("#story-before-metric");
-const storyAfterMetric = $("#story-after-metric");
-const storyMetricLabel = $("#story-metric-label");
+const storyMetrics = $("#story-metric-values");
+const storyProfileName = $("#story-profile-name");
+const storyProfileLink = $("#story-profile-link");
+const storySecondaryLink = $("#story-secondary-link");
 const storyResult = $("#story-result");
-const storyImage = $("#story-image");
+const storyBeforeImage = $("#story-before-image");
+const storyAfterImage = $("#story-after-image");
+const storyBeforePlaceholder = $("#story-before-placeholder");
+const storyAfterPlaceholder = $("#story-after-placeholder");
 const storyPosition = $("#story-position");
 const storyPrevious = $("#story-previous");
 const storyNext = $("#story-next");
 
-if (stories.length && [storySelectors, storyTitle, storyContext, storyReviewNote,
-  storyBeforeCopy, storyAfterCopy, storyImage, storyPosition, storyPrevious, storyNext].every(Boolean)) {
+if (stories.length && [storySelectors, storyTitle, storyMetrics, storyProfileName, storyProfileLink,
+  storyBeforeCopy, storyAfterCopy, storyBeforeImage, storyAfterImage,
+  storyBeforePlaceholder, storyAfterPlaceholder, storyPosition, storyPrevious, storyNext].every(Boolean)) {
   let selectedStory = 0;
   let manuallyPaused = false;
   let sectionVisible = false;
@@ -298,6 +301,18 @@ if (stories.length && [storySelectors, storyTitle, storyContext, storyReviewNote
     });
   }
 
+  function setStoryPhoto(image, placeholder, src, alt) {
+    image.hidden = !src;
+    placeholder.hidden = Boolean(src);
+    if (src) {
+      image.src = src;
+      image.alt = alt;
+    } else {
+      image.removeAttribute("src");
+      image.alt = "";
+    }
+  }
+
   function showStory(index) {
     if (index < 0 || index >= stories.length) return;
     if (progressAnimation) {
@@ -308,17 +323,28 @@ if (stories.length && [storySelectors, storyTitle, storyContext, storyReviewNote
     selectedStory = index;
     const story = stories[index];
     storyTitle.textContent = story.title;
-    storyContext.textContent = story.context;
     storyBeforeCopy.textContent = story.before;
     storyAfterCopy.textContent = story.after;
-    if (storyBeforeMetric) storyBeforeMetric.textContent = story.beforeMetric || "";
-    if (storyAfterMetric) storyAfterMetric.textContent = story.afterMetric || "";
-    if (storyMetricLabel) storyMetricLabel.textContent = story.metricLabel || "";
+    storyMetrics.replaceChildren(...story.metrics.map(metric => {
+      const item = document.createElement("span");
+      const value = document.createElement("strong");
+      value.textContent = metric.value;
+      const unit = document.createElement("span");
+      unit.textContent = metric.unit;
+      item.append(metric.label, value, unit);
+      return item;
+    }));
     if (storyResult) storyResult.textContent = story.result || "";
-    storyReviewNote.textContent = "Số liệu và hình ảnh minh họa · chờ review";
-    storyReviewNote.hidden = !story.review;
-    storyImage.src = story.image;
-    storyImage.alt = story.imageAlt;
+    setStoryPhoto(storyBeforeImage, storyBeforePlaceholder, story.beforeImage, `Kênh ${story.name} trước khi áp dụng`);
+    setStoryPhoto(storyAfterImage, storyAfterPlaceholder, story.afterImage, `Kênh ${story.name} sau khi áp dụng`);
+    storyProfileName.textContent = story.name;
+    storyProfileLink.href = story.profileUrl;
+    storyProfileLink.textContent = `Xem kênh ${story.platform}`;
+    if (storySecondaryLink) {
+      storySecondaryLink.hidden = !story.secondaryProfileUrl;
+      storySecondaryLink.href = story.secondaryProfileUrl || "#";
+      storySecondaryLink.textContent = story.secondaryProfileLabel || "";
+    }
     storyPosition.textContent = `${index + 1} / ${stories.length}`;
     storyPrevious.disabled = index === 0;
     storyNext.disabled = index === stories.length - 1;
