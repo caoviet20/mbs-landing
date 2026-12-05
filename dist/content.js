@@ -13,9 +13,20 @@ window.membershipContent = {
     {
       "label": "Chân gà sốt Thái",
       "name": "Chân gà sốt Thái 321 Lĩnh Nam",
-      "title": "Từ quán nhỏ đến video 21,5 triệu lượt xem",
-      "before": "Quán chân gà nhỏ ở Lĩnh Nam chưa từng có video viral và chưa hiểu vì sao có video lên, có video không.",
-      "after": "Tự áp dụng góc quay POV đôi tay làm chân gà, ghi lại tương tác với khách thật. Mở đầu gọi đúng địa danh, đúng tệp khách và đưa địa chỉ vào tên kênh, bio.",
+      "title": "Từ lẹt đẹt vài trăm view, cho đến chuỗi video triệu views và mở được thêm cơ sở mới",
+      "before": "Quán chân gà nhỏ ở Lĩnh Nam, chưa từng có video viral, chưa hiểu vì sao có video nhiều view, có video thì không.",
+      "after": [
+        "Chuỗi 10+ video TRIỆU VIEWS, video cao nhất 21 TRIỆU VIEWS, còn lại viral từ 50K - 800K VIEWS",
+        "Kéo được khách đến cửa hàng trực tiếp.",
+        "Mở thêm được cơ sở 2 sau 5 tháng tham gia và tự học trong Membership."
+      ],
+      "afterHighlights": [
+        "10+ video TRIỆU VIEWS",
+        "21 TRIỆU VIEWS",
+        "viral từ 50K - 800K VIEWS",
+        "Kéo được khách",
+        "Mở thêm được cơ sở 2"
+      ],
       "metrics": [
         {
           "label": "Video nổi bật",
@@ -24,46 +35,64 @@ window.membershipContent = {
         },
         {
           "label": "Người theo dõi",
-          "value": "23K",
+          "value": "23K+",
           "unit": "trên TikTok"
         }
       ],
-      "result": "Chủ quán chia sẻ đã mở thêm cơ sở thứ hai ở cổng sau Đại học Thủy Lợi sau 5 tháng học MBS.",
-      "platform": "TikTok",
-      "profileUrl": "https://www.tiktok.com/@chaga321linhnam",
       "beforeImage": null,
-      "afterImage": null
+      "afterImage": "./assets/chan-ga-sot-thai-linh-nam.webp",
+      "titleHighlight": "chuỗi video triệu views và mở được thêm cơ sở mới",
+      "videoId": "7675332986690129170"
     },
     {
-      "label": "My đi makeup",
-      "name": "My đi makeup",
-      "title": "Video 4,8 triệu lượt xem, khách tìm đến tiệm",
-      "before": "Theo dõi Duy Muối và tự áp dụng kiến thức vào dịch vụ makeup trước khi tham gia MBS tháng 10/2026.",
-      "after": "Quay quá trình tư vấn, makeup và kết quả của khách thật; lặp lại format qua series “100 vị khách hàng”, “Makeup cô đồng”. Khi vào MBS, được hướng dẫn thêm cách giới thiệu dịch vụ an toàn trên nền tảng.",
+      "label": "Lan Mỡ Tỏi",
+      "name": "Lan Mỡ Tỏi",
+      "title": "Từ kênh chỉ đơn thuần có view, đến kênh tạo ra chuyển đổi và được nhãn hàng booking.",
+      "before": "Kênh “Lan Lém Lỉnh” đã có gần 6.000 người theo dõi, người xem đã gọi Lan là “bà hoàng mỡ tỏi” nhưng chính Lan lại chưa biết biến điểm riêng này thành nhận diện, chưa biết cách chuyển đổi và chưa được các brand “để mắt” booking.",
+      "after": [
+        "Được Duy Muối tư vấn bám vào “mỡ tỏi” trước khi vào Membership; sau đó Team tiếp tục tư vấn chuyển đổi và booking. Đổi tên thành “Lan Mỡ Tỏi”, lặp lại nhân vật chủ tạp hóa nửa đêm ăn vụng qua series “100 món với mỡ tỏi”.",
+        "Có 4 video trên 1 triệu views, cao nhất 1,5 triệu; nhiều video đạt 900K - 990K views. Kênh tăng từ gần 6.000 lên 11,7K+ người theo dõi.",
+        "Biết cách đưa sản phẩm, nhãn hàng vào video để tạo chuyển đổi và nhận được booking."
+      ],
+      "afterHighlights": [
+        "Đổi tên thành “Lan Mỡ Tỏi”",
+        "4 video trên 1 triệu views",
+        "11,7K+ người theo dõi",
+        "tạo chuyển đổi và nhận được booking"
+      ],
       "metrics": [
         {
           "label": "Video nổi bật",
-          "value": "4,8 triệu",
+          "value": "1,5 triệu",
           "unit": "lượt xem"
         },
         {
           "label": "Người theo dõi",
-          "value": "12,7K",
+          "value": "11,7K+",
           "unit": "trên TikTok"
         }
       ],
-      "result": "Có khách tới tiệm, nhắn tin tư vấn và đặt lịch từ TikTok. Phần lớn kết quả đến từ việc học và tự áp dụng trước khi vào MBS.",
-      "platform": "TikTok",
-      "profileUrl": "https://www.tiktok.com/@my.dimakeup",
       "beforeImage": null,
-      "afterImage": null
+      "afterImage": "./assets/lan-mo-toi.webp",
+      "titleHighlight": "tạo ra chuyển đổi và được nhãn hàng booking"
     },
     {
       "label": "Phạm Phương",
       "name": "Phạm Phương",
-      "title": "Từ vài trăm lượt xem đến đúng khách coaching",
-      "before": "Làm nhiều kênh với nội dung tập luyện, nấu ăn và chuyện cá nhân còn lộn xộn. Video chỉ vài trăm lượt xem; cầu toàn nên khó đăng đều và chưa có hướng thu hút khách coaching.",
-      "after": "Được Team định hướng chọn Facebook cá nhân làm kênh chính. Tập trung ba tuyến nội dung: ăn uống dễ duy trì, hướng dẫn tập và câu chuyện của Phương cùng học viên.",
+      "title": "Từ một người tự ti ngoại hình, cho đến HLV fitness cho nữ giới, có khách coaching",
+      "before": "Làm nhiều kênh nhưng nội dung lộn xộn, video chỉ vài trăm view, chưa xác định được hướng đi cụ thể, khó làm video đều đặn.",
+      "after": [
+        "Được Team định hướng lại chủ đề phù hợp và các tuyến nội dung có thể đi đường dài, dễ làm đều đặn.",
+        "Có video đã đạt 1 - 1,8 triệu views, nhiều video từ 100K - 200K views, đạt 10K+ người theo dõi trên Facebook cá nhân.",
+        "Thu hút đúng tệp khách muốn coaching, được nhiều brand chủ động gửi sản phẩm để tiếp tục làm video."
+      ],
+      "afterHighlights": [
+        "định hướng lại chủ đề phù hợp",
+        "1 - 1,8 triệu views",
+        "10K+ người theo dõi",
+        "đúng tệp khách muốn coaching",
+        "brand chủ động gửi sản phẩm"
+      ],
       "metrics": [
         {
           "label": "Video nổi bật",
@@ -72,46 +101,65 @@ window.membershipContent = {
         },
         {
           "label": "Người theo dõi",
-          "value": "10K",
+          "value": "10K+",
           "unit": "trên Facebook"
         }
       ],
-      "result": "Nhận inbox đúng tệp khách coaching và được nhãn hàng chủ động gửi sản phẩm. Nhiều video khác đạt 119K–284K lượt xem.",
-      "platform": "Facebook",
-      "profileUrl": "https://www.facebook.com/pham.phuong.856935",
       "beforeImage": null,
-      "afterImage": null
+      "afterImage": "./assets/pham-phuong-fitness.webp",
+      "titleHighlight": "HLV fitness cho nữ giới, có khách coaching"
     },
     {
-      "label": "Ông chú bán thịt",
-      "name": "Ông chú bán thịt",
-      "title": "Từ 4,3K lên 33,3K người theo dõi trong 3 tháng",
-      "before": "Anh Tuấn lập kênh cho chú ruột. Sau hơn 10 video POV bán thịt, kênh có 4,3K người theo dõi nhưng chưa rõ nên bán gì và kiếm tiền từ kênh ra sao.",
-      "after": "Tập trung kinh nghiệm chọn thịt từ công việc thực tế, nhân bản nội dung có tín hiệu tốt và tối ưu bio. Team gợi ý hướng sản phẩm đóng gói như thịt sấy, ruốc, đồ chế biến sẵn.",
+      "label": "Du học Đài Loan cô Huế",
+      "name": "Du học Đài Loan cô Huế",
+      "title": "Từ nội dung lan man, cho đến video 1,1 triệu views, lượng khách nhắn tư vấn tăng",
+      "before": "Trước đó kênh đã có video gần 800K views nhưng nội dung chưa tập trung, lẫn với chủ đề kết hôn Việt - Đài. Chưa nhắm đúng nhóm đối tượng có khả năng chi trả và tạo ra chuyển đổi.",
+      "after": [
+        "Được Team định hướng chỉ tập trung chủ đề du học, áp dụng nội dung gần tiền nhắm đúng nhóm đối tượng phụ huynh và học sinh.",
+        "Sau khoảng một tháng, video POV kiểm tra ký túc xá đạt khoảng 627K views, video cùng format khoảng 156K. Lượng khách nhắn tư vấn du học tăng.",
+        "Kênh có video cao nhất 1,1 triệu views và đạt 6.600+ người theo dõi."
+      ],
+      "afterHighlights": [
+        "chủ đề du học",
+        "nội dung gần tiền",
+        "627K views",
+        "Lượng khách nhắn tư vấn du học tăng",
+        "1,1 triệu views",
+        "6.600+ người theo dõi"
+      ],
       "metrics": [
         {
-          "label": "Hai video đạt",
-          "value": "1,6 triệu",
-          "unit": "lượt xem mỗi video"
+          "label": "Video nổi bật",
+          "value": "1,1 triệu",
+          "unit": "lượt xem"
         },
         {
           "label": "Người theo dõi",
-          "value": "33,3K",
-          "unit": "từ mốc 4,3K ban đầu"
+          "value": "6.600+",
+          "unit": "trên TikTok"
         }
       ],
-      "result": "Sau một tháng, kênh đạt 18.200 người theo dõi; mốc cập nhật là 33,3K. Các video gần đây đạt khoảng 24K–183K lượt xem.",
-      "platform": "TikTok",
-      "profileUrl": "https://www.tiktok.com/@ongchubanthit",
       "beforeImage": null,
-      "afterImage": null
+      "afterImage": "./assets/du-hoc-dai-loan-co-hue.webp",
+      "titleHighlight": "video 1,1 triệu views, lượng khách nhắn tư vấn tăng"
     },
     {
       "label": "Ngọc Liên nuôi chó mèo",
       "name": "Ngọc Liên nuôi chó mèo",
-      "title": "Từ chưa chơi TikTok đến video 1,1 triệu lượt xem",
-      "before": "Trước khi học Xóa Mù, chưa chơi TikTok. Ban đầu chủ yếu đăng cảnh thú cưng dễ thương và nội dung spa chung chung, với vài trăm đến vài nghìn lượt xem.",
-      "after": "Kể theo bốn lớp: pet gặp vấn đề gì, chủ lo gì, spa xử lý ra sao và kết quả. Lặp lại quy trình với tình huống mới; tách kênh cá nhân kể chuyện đàn thú cưng để dẫn về kênh spa.",
+      "title": "Từ chỉ dùng TikTok chơi chơi, đến video 1,1 triệu views, có chuyển đổi và có nhãn hàng booking",
+      "before": "Ban đầu chủ yếu đăng cảnh thú cưng dễ thương và nội dung spa chung chung, với vài trăm đến vài nghìn lượt xem, chưa chuyển đổi thành khách hàng thực tế.",
+      "after": [
+        "Tách thành 2 kênh: 1 kênh cá nhân, 1 kênh dẫn về spa để phù hợp với mục tiêu khác nhau.",
+        "Quay dựng không còn vất vả nữa, có khả năng sản xuất video đều đặn.",
+        "Kênh cá nhân bắt đầu nhận lời mời booking từ nhãn hàng. Kênh spa có nhiều video từ 20K - 250K lượt xem, lượng khách hàng tăng."
+      ],
+      "afterHighlights": [
+        "Tách thành 2 kênh",
+        "sản xuất video đều đặn",
+        "booking từ nhãn hàng",
+        "20K - 250K lượt xem",
+        "lượng khách hàng tăng"
+      ],
       "metrics": [
         {
           "label": "Video kênh cá nhân",
@@ -120,17 +168,15 @@ window.membershipContent = {
         },
         {
           "label": "Người theo dõi",
-          "value": "4.169",
+          "value": "4.100+",
           "unit": "ở kênh cá nhân"
         }
       ],
-      "result": "Bắt đầu nhận lời mời booking từ nhãn hàng. Kênh spa có video đạt 251K và 149K lượt xem, với 1.263 người theo dõi.",
-      "platform": "TikTok",
-      "profileUrl": "https://www.tiktok.com/@ngocliennuoichomeo",
-      "secondaryProfileUrl": "https://www.tiktok.com/@culinthebijou",
-      "secondaryProfileLabel": "Xem kênh spa Bijou Pet Salon",
-      "beforeImage": null,
-      "afterImage": null
+      "beforeImage": "./assets/ngoc-lien-nuoi-cho-meo.webp",
+      "beforeImageLabel": "Kênh cá nhân",
+      "afterImage": "./assets/ngoc-lien-tam-cho-meo.webp",
+      "afterImageLabel": "Kênh spa",
+      "titleHighlight": "video 1,1 triệu views, có chuyển đổi và có nhãn hàng booking"
     }
   ],
   faq: [

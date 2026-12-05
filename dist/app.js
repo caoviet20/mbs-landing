@@ -194,9 +194,10 @@ const storyBeforeCopy = $("#story-before-copy");
 const storyAfterCopy = $("#story-after-copy");
 const storyMetrics = $("#story-metric-values");
 const storyProfileName = $("#story-profile-name");
-const storyProfileLink = $("#story-profile-link");
-const storySecondaryLink = $("#story-secondary-link");
-const storyResult = $("#story-result");
+const storyMedia = $(".story-media");
+const storyVideo = $("#story-video");
+const storyBeforePhase = $("#story-before-phase");
+const storyAfterPhase = $("#story-after-phase");
 const storyBeforeImage = $("#story-before-image");
 const storyAfterImage = $("#story-after-image");
 const storyBeforePlaceholder = $("#story-before-placeholder");
@@ -205,13 +206,15 @@ const storyPosition = $("#story-position");
 const storyPrevious = $("#story-previous");
 const storyNext = $("#story-next");
 
-if (stories.length && [storySelectors, storyTitle, storyMetrics, storyProfileName, storyProfileLink,
+if (stories.length && [storySelectors, storyTitle, storyMetrics, storyProfileName, storyMedia, storyVideo,
+  storyBeforePhase, storyAfterPhase,
   storyBeforeCopy, storyAfterCopy, storyBeforeImage, storyAfterImage,
   storyBeforePlaceholder, storyAfterPlaceholder, storyPosition, storyPrevious, storyNext].every(Boolean)) {
   let selectedStory = 0;
   let manuallyPaused = false;
   let sectionVisible = false;
   let progressAnimation = null;
+  let storyVideoPlaying = false;
   const storyDuration = 10000;
   const motionPreference = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
   const storyButtons = stories.map((story, index) => {
@@ -242,7 +245,7 @@ if (stories.length && [storySelectors, storyTitle, storyMetrics, storyProfileNam
 
   function updateStoryPlayback() {
     const progress = $(".story-selector-progress", storyButtons[selectedStory]);
-    const shouldPlay = !manuallyPaused && sectionVisible && !document.hidden &&
+    const shouldPlay = !manuallyPaused && !storyVideoPlaying && sectionVisible && !document.hidden &&
       !(motionPreference && motionPreference.matches) && typeof progress.animate === "function";
     storySelectors.dataset.playback = shouldPlay ? "running" : "paused";
     for (const [index, button] of storyButtons.entries()) {
@@ -313,6 +316,81 @@ if (stories.length && [storySelectors, storyTitle, storyMetrics, storyProfileNam
     }
   }
 
+  function renderStoryTitle(title, highlight) {
+    const start = highlight ? title.indexOf(highlight) : -1;
+    storyTitle.replaceChildren();
+    if (start < 0) {
+      storyTitle.textContent = title;
+      return;
+    }
+    const emphasis = document.createElement("span");
+    emphasis.className = "story-title-highlight";
+    emphasis.textContent = highlight;
+    storyTitle.append(title.slice(0, start), emphasis, title.slice(start + highlight.length));
+  }
+
+  function renderStoryOutcome(text, highlights = []) {
+    const item = document.createElement("li");
+    const matches = highlights.map(phrase => ({ phrase, start: text.indexOf(phrase) }))
+      .filter(match => match.phrase && match.start >= 0)
+      .sort((a, b) => a.start - b.start);
+    let cursor = 0;
+    for (const { phrase, start } of matches) {
+      if (start < cursor) continue;
+      const strong = document.createElement("strong");
+      strong.textContent = phrase;
+      item.append(text.slice(cursor, start), strong);
+      cursor = start + phrase.length;
+    }
+    item.append(text.slice(cursor));
+    return item;
+  }
+
+  function setStoryVideo(videoId) {
+    storyVideoPlaying = false;
+    const hasVideo = Boolean(videoId);
+    storyVideo.hidden = !hasVideo;
+    storyMedia.classList.toggle("has-video", hasVideo);
+    storyBeforePhase.textContent = hasVideo ? "Video chia sẻ" : "Trước";
+    storyAfterPhase.textContent = hasVideo ? "Hình ảnh kênh" : "Sau";
+    if (hasVideo) {
+      const src = `https://www.tiktok.com/player/v1/${videoId}?autoplay=0&description=0&music_info=0&rel=0`;
+      if (storyVideo.getAttribute("src") !== src) storyVideo.src = src;
+      storyBeforePlaceholder.hidden = true;
+      storyBeforeImage.hidden = true;
+    } else {
+      storyVideo.removeAttribute("src");
+    }
+  }
+
+  function setStoryMedia(story) {
+    const singleImage = !story.videoId && !story.beforeImage && Boolean(story.afterImage);
+    const beforeLabel = story.beforeImageLabel || "Trước";
+    const afterLabel = story.afterImageLabel || (singleImage ? "Hình ảnh kênh" : "Sau");
+    setStoryPhoto(storyBeforeImage, storyBeforePlaceholder, story.beforeImage, `${beforeLabel}: ${story.name}`);
+    setStoryPhoto(storyAfterImage, storyAfterPlaceholder, story.afterImage, `${afterLabel}: ${story.name}`);
+    setStoryVideo(story.videoId);
+    storyBeforePhase.parentElement.hidden = singleImage;
+    storyAfterPhase.hidden = singleImage;
+    storyMedia.classList.toggle("has-single-image", singleImage);
+    if (!story.videoId) {
+      storyBeforePhase.textContent = beforeLabel;
+      storyAfterPhase.textContent = afterLabel;
+    }
+  }
+
+  function onStoryVideoMessage(event) {
+    if (event.origin !== "https://www.tiktok.com" || event.source !== storyVideo.contentWindow ||
+        storyVideo.hidden || !event.data || event.data["x-tiktok-player"] !== true) return;
+    if (event.data.type === "onStateChange") {
+      storyVideoPlaying = event.data.value === 1 || event.data.value === 3;
+      updateStoryPlayback();
+    } else if (event.data.type === "onPlayerError") {
+      storyVideoPlaying = false;
+      updateStoryPlayback();
+    }
+  }
+
   function showStory(index) {
     if (index < 0 || index >= stories.length) return;
     if (progressAnimation) {
@@ -322,9 +400,9 @@ if (stories.length && [storySelectors, storyTitle, storyMetrics, storyProfileNam
     }
     selectedStory = index;
     const story = stories[index];
-    storyTitle.textContent = story.title;
+    renderStoryTitle(story.title, story.titleHighlight);
     storyBeforeCopy.textContent = story.before;
-    storyAfterCopy.textContent = story.after;
+    storyAfterCopy.replaceChildren(...story.after.map(text => renderStoryOutcome(text, story.afterHighlights)));
     storyMetrics.replaceChildren(...story.metrics.map(metric => {
       const item = document.createElement("span");
       const value = document.createElement("strong");
@@ -334,17 +412,8 @@ if (stories.length && [storySelectors, storyTitle, storyMetrics, storyProfileNam
       item.append(metric.label, value, unit);
       return item;
     }));
-    if (storyResult) storyResult.textContent = story.result || "";
-    setStoryPhoto(storyBeforeImage, storyBeforePlaceholder, story.beforeImage, `Kênh ${story.name} trước khi áp dụng`);
-    setStoryPhoto(storyAfterImage, storyAfterPlaceholder, story.afterImage, `Kênh ${story.name} sau khi áp dụng`);
+    setStoryMedia(story);
     storyProfileName.textContent = story.name;
-    storyProfileLink.href = story.profileUrl;
-    storyProfileLink.textContent = `Xem kênh ${story.platform}`;
-    if (storySecondaryLink) {
-      storySecondaryLink.hidden = !story.secondaryProfileUrl;
-      storySecondaryLink.href = story.secondaryProfileUrl || "#";
-      storySecondaryLink.textContent = story.secondaryProfileLabel || "";
-    }
     storyPosition.textContent = `${index + 1} / ${stories.length}`;
     storyPrevious.disabled = index === 0;
     storyNext.disabled = index === stories.length - 1;
@@ -355,6 +424,7 @@ if (stories.length && [storySelectors, storyTitle, storyMetrics, storyProfileNam
   storySelectors.replaceChildren(...storyButtons);
   storyPrevious.addEventListener("click", () => selectStory(selectedStory - 1));
   storyNext.addEventListener("click", () => selectStory(selectedStory + 1));
+  window.addEventListener("message", onStoryVideoMessage);
   document.addEventListener("visibilitychange", updateStoryPlayback);
   if (motionPreference) {
     if (motionPreference.addEventListener) motionPreference.addEventListener("change", updateStoryPlayback);

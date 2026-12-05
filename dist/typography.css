@@ -15,6 +15,7 @@
   --case-title-h2: none;
   /* Desktop/Title/H3 · S:6f8496b824f4c9e308fd397cbec945079d94cbf3, */
   --type-title-h3: 600 24px/1.2 var(--font-body);
+  --type-story-title: 600 28px/1.2 var(--font-body);
   --tracking-title-h3: -0.02em;
   --case-title-h3: none;
   /* Desktop/Title/H4 · S:dd1ef0ab06b69c6e851f03ad5324362fbc393b05, */
@@ -91,6 +92,7 @@
     --case-title-h2: none;
     /* Mobile/Title/H3 · S:f9faa2e7199acec537b1165cf5ff978d644db737, */
     --type-title-h3: 500 20px/1.2 var(--font-body);
+    --type-story-title: 500 24px/1.2 var(--font-body);
     --tracking-title-h3: -0.02em;
     --case-title-h3: none;
     /* Mobile/Title/H4 · S:0dc91b007afcb5c2c40925e690c93705b244c925, */
@@ -191,12 +193,22 @@ body .hero h1 {
   text-transform: var(--case-title-h1);
 }
 
-body .story-heading h3,
 body .mentor-bio h3,
 body .pricing-card-head h3 {
   font: var(--type-title-h3);
   letter-spacing: var(--tracking-title-h3);
   text-transform: var(--case-title-h3);
+}
+
+body .story-heading h3 {
+  font: var(--type-story-title);
+  letter-spacing: var(--tracking-title-h3);
+  text-transform: var(--case-title-h3);
+}
+
+body .story-content .field-label {
+  font: var(--type-body-small-strong);
+  text-transform: uppercase;
 }
 
 body .problem-row p,
