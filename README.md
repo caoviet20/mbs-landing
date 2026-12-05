@@ -33,6 +33,11 @@ Mở [http://127.0.0.1:4173](http://127.0.0.1:4173). Nhấn `Ctrl+C` tại termi
 | Thư viện Lenis, stylesheet và giấy phép | [dist/vendor](dist/vendor) |
 | Logo, hình ảnh, font và giấy phép tài sản đi kèm | [dist/assets](dist/assets) |
 
+## Vận hành và guidelines
+
+- [Guidelines thiết kế và chỉnh sửa](docs/membership-design-guidelines.md) — quyết định về token, component, case study, media, chuyển động và khả năng truy cập.
+- [Guidelines cập nhật slot Membership](docs/membership-slot-guidelines.md) — cập nhật `planAvailability` trong [dist/content.js](dist/content.js); giữ fallback nút trong [dist/index.html](dist/index.html), đồng bộ hành vi ở [dist/app.js](dist/app.js) và trạng thái disabled trong [dist/styles.css](dist/styles.css).
+
 Giữ đường dẫn tài sản tương đối để trang có thể được phục vụ từ thư mục `dist` trên các nền tảng hosting tĩnh khác.
 
 [Bộ điều khiển cuộn](dist/smooth-scroll.js) dùng Lenis cho cuộn chuột với thời lượng 1,2 giây, giữ cuộn cảm ứng gốc và tắt cuộn mượt khi người dùng bật giảm chuyển động. Giữ [giấy phép Lenis](dist/vendor/lenis-license.txt) khi phân phối lại thư viện.
