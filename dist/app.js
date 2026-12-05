@@ -14,6 +14,31 @@ function icon(name) {
 }
 
 const content = window.membershipContent;
+
+function isPlanAvailable(plan) {
+  return content?.planAvailability?.[plan] === true;
+}
+
+function configurePlanButton(button) {
+  const available = isPlanAvailable(button.dataset.plan);
+  const title = button.dataset.plan === "plus" ? "Membership Plus" : "Membership";
+  button.disabled = !available;
+  button.classList.toggle("button-primary", available);
+  button.classList.remove("button-secondary");
+  $(".plan-button-label", button).textContent = available ? button.dataset.signupLabel || "Đăng Ký" : "Hết Slot";
+  button.setAttribute("aria-label", available ? `Đăng ký ${title}` : `${title}: Hết Slot`);
+  for (const svg of $$(".icon", button)) svg.toggleAttribute("hidden", !available);
+}
+
+function openPlanDialog(plan) {
+  if (!isPlanAvailable(plan)) return;
+  const isPlus = plan === "plus";
+  $("#plan-dialog-title").textContent = isPlus ? "Membership Plus" : "Membership";
+  $("#plan-dialog-price").textContent = isPlus ? "15.000.000đ / 3 tháng" : "3.900.000đ / 3 tháng";
+  $("#plan-dialog").dataset.selectedPlan = plan;
+  $("#plan-dialog").showModal();
+}
+
 if (content) {
   const faqList = $("#faq-list");
   for (const item of content.faq) {
@@ -133,10 +158,11 @@ if (content) {
     term.textContent = "/ 3 tháng";
     const signup = document.createElement("button");
     signup.type = "button";
-    signup.className = `button button-${key === "plus" ? "primary" : "secondary"} choose-plan`;
+    signup.className = "button choose-plan";
     signup.dataset.plan = key;
-    signup.setAttribute("aria-label", `Đăng ký ${title}`);
-    signup.textContent = "Đăng ký";
+    const signupLabel = document.createElement("span");
+    signupLabel.className = "plan-button-label";
+    signup.append(signupLabel);
     plan.append(name, amount, term, signup);
     plans.append(plan);
     actions.append(signup.cloneNode(true));
@@ -546,12 +572,10 @@ for (const trigger of $$(".video-trigger")) {
 videoDialog.addEventListener("close", () => $("#video-frame").replaceChildren());
 
 for (const trigger of $$(".choose-plan")) {
+  configurePlanButton(trigger);
   trigger.addEventListener("click", () => {
-    const isPlus = trigger.dataset.plan === "plus";
-    $("#plan-dialog-title").textContent = isPlus ? "Membership Plus" : "Membership";
-    $("#plan-dialog-price").textContent = isPlus ? "15.000.000đ / 3 tháng" : "3.900.000đ / 3 tháng";
-    $("#plan-dialog").dataset.selectedPlan = trigger.dataset.plan;
-    $("#plan-dialog").showModal();
+    if (trigger.disabled) return;
+    openPlanDialog(trigger.dataset.plan);
   });
 }
 

@@ -1,4 +1,6 @@
 window.membershipContent = {
+  // Slot controls: see docs/membership-slot-guidelines.md before changing these flags.
+  planAvailability: { standard: true, plus: false },
   // Add each finished clip and optional poster here. Empty sources never start a timer.
   features: [
     { id: "direction", title: "Định hướng kênh", description: "Nhận bản định hướng xây kênh dựa trên mục tiêu, chất liệu nội dung, thế mạnh, sản phẩm hoặc dịch vụ và nguồn lực của bạn.", icon: "i-up-right", video: null, poster: null },

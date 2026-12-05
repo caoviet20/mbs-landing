@@ -27,6 +27,8 @@
   --white: #FFFFFF;
   --foreground: #101C32;
   --muted-foreground: #536278;
+  --disabled-background: #E3E6EB;
+  --disabled-foreground: #626B78;
   --border: #DCE4F0;
   --focus: #70A8FF;
   --success: #17614C;
@@ -101,6 +103,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .button-quiet { color: var(--foreground); background: transparent; }
 .button-small { min-height: 44px; padding: 11px 16px; font-size: 12px; }
 .button-full { width: 100%; }
+.choose-plan:disabled, .choose-plan:disabled:hover, .choose-plan:disabled:active { background: var(--disabled-background); color: var(--disabled-foreground); cursor: not-allowed; transform: none; }
 .icon-button { display: inline-flex; align-items: center; justify-content: center; width: 44px; min-width: 44px; height: 44px; padding: 12px; border-radius: var(--radius-button); background: transparent; transition: background var(--ease), color var(--ease); }
 .sr-only, .skip-link:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 .skip-link:focus { position: fixed; z-index: 100; inset: 12px auto auto 12px; padding: 12px 20px; background: var(--primary); color: var(--white); border-radius: var(--radius-button); }
