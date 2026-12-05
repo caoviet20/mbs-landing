@@ -41,7 +41,8 @@ Giữ đường dẫn tài sản tương đối để trang có thể được p
 
 - Giữ hệ nhận diện xanh, typography và các trạng thái tương tác hiện có.
 - Khi đổi nội dung, kiểm tra desktop và mobile, đặc biệt dải cuộn ngang của case study/tính năng, bảng quyền lợi, menu và FAQ.
-- Năm case study sử dụng thông tin tổng hợp từ chia sẻ thành viên và kênh công khai, cập nhật ngày 03/12/2026. Hai khung ảnh Trước/Sau đang chờ bổ sung; thay riêng `beforeImage` và `afterImage` của từng case trong [content.js](dist/content.js), không dùng avatar thay ảnh kết quả.
+- Năm case hiện tại: Chân gà sốt Thái, Lan Mỡ Tỏi, Phạm Phương, Du học Đài Loan cô Huế và Ngọc Liên nuôi chó mèo. Nội dung/số liệu hiển thị thuộc [content.js](dist/content.js); giữ ngữ cảnh kênh cá nhân và kênh spa riêng biệt. Các cụm `afterHighlights` nhấn đậm ý chính trong phần sau Membership.
+- Chân gà dùng video TikTok và ảnh kênh; desktop hai khung có cùng tỉ lệ, mobile giữ video 9:16 và xếp dọc. Lan, Phạm Phương và cô Huế có một ảnh, không có nhãn phía trên; Ngọc Liên có hai ảnh với nhãn kênh cá nhân/kênh spa. Ảnh đã nén WebP; không dùng avatar thay ảnh kết quả.
 - Video tính năng và trích đoạn livestream đã được bổ sung. Nguồn video/poster của showcase nằm trong [content.js](dist/content.js); giữ ảnh khung hình đầu và cơ chế tải trước video lân cận để chuyển video ổn định.
 - Giá, quyền lợi và phạm vi hỗ trợ phải được người phụ trách xác nhận trước khi thay đổi. Không tự tạo tham số chọn gói cho URL thanh toán.
 - Giữ các file giấy phép font/icon trong thư mục tài sản khi phân phối lại mã nguồn.
