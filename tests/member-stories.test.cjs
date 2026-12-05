@@ -8,7 +8,8 @@ vm.runInNewContext(readFileSync(path.join(__dirname, '../dist/content.js'), 'utf
 const stories = JSON.parse(JSON.stringify(scope.window.membershipContent.stories));
 
 test('selected member cases replace every fictional case in the requested order', () => {
-  assert.deepEqual(stories.map(s => s.label), ['Chân gà sốt Thái', 'Lan Mỡ Tỏi', 'Phạm Phương', 'Du học Đài Loan cô Huế', 'Ngọc Liên nuôi chó mèo']);
+  assert.deepEqual(stories.map(s => s.label), ['Quán ăn - F&B', 'Ẩm thực', 'Tập luyện - Sức khỏe', 'Thời trang', 'Thú cưng']);
+  assert.deepEqual(stories.map(s => s.name), ['Chân gà sốt Thái 321 Lĩnh Nam', 'Lan Mỡ Tỏi', 'Phạm Phương', 'Hằng Mi Nhon', 'Ngọc Liên nuôi chó mèo']);
   for (const story of stories) {
     assert.equal(story.review, undefined);
     assert.equal(story.beforeMetric, undefined, 'a missing numerical baseline must not be invented');
@@ -24,7 +25,7 @@ test('selected member cases replace every fictional case in the requested order'
   assert.deepEqual(stories.map(story => story.beforeImage), [null, null, null, null, './assets/ngoc-lien-nuoi-cho-meo.webp']);
   assert.deepEqual(stories.slice(1).map(story => story.afterImage), [
     './assets/lan-mo-toi.webp', './assets/pham-phuong-fitness.webp',
-    './assets/du-hoc-dai-loan-co-hue.webp', './assets/ngoc-lien-tam-cho-meo.webp'
+    './assets/hang-mi-nhon.webp', './assets/ngoc-lien-tam-cho-meo.webp'
   ]);
   for (const story of stories) {
     for (const src of [story.beforeImage, story.afterImage].filter(Boolean)) {
@@ -53,18 +54,24 @@ test('optional before/after photos clear the previous case instead of leaking it
   assert.equal(placeholder.hidden, false);
 });
 
-test('Lan retains her existing audience and advice received before Membership', () => {
+test('Lan retains her existing audience and the approved signature and opening advice', () => {
   const lan = stories[1];
   assert.match(lan.before, /gần 6\.000 người theo dõi/);
-  assert.match(lan.after[0], /Duy Muối.*trước khi vào Membership.*Team tiếp tục/);
+  assert.match(lan.before, /nhưng chưa có điểm nhận diện riêng/);
+  assert.match(lan.after[0], /Duy Muối.*key "mỡ tỏi".*"lén lút" theo 38 kế trong MBS.*Đổi tên thành “Lan Mỡ Tỏi”.*“100 món với mỡ tỏi”/);
   assert.match(lan.after.join(' '), /4 video trên 1 triệu views/);
 });
 
-test('Hue retains the earlier viral video and separates the one-month result from the latest peak', () => {
-  const hue = stories[3];
-  assert.match(hue.before, /đã có video gần 800K views/);
-  assert.match(hue.after[1], /khoảng một tháng.*627K.*156K/);
-  assert.match(hue.after[2], /1,1 triệu views.*6\.600\+/);
+test('Hang keeps the approved copy and separates the first booking from later video results', () => {
+  const hang = stories[3];
+  assert.match(hang.title, /^Từ kênh mới hoàn toàn,/);
+  assert.match(hang.before, /^Sau sinh tăng gần 30kg/);
+  assert.doesNotMatch(hang.before, /0 người theo dõi/);
+  assert.equal(hang.after[0], 'Được Team định hướng chủ đề và nội dung, đưa sản phẩm vào câu chuyện.');
+  assert.match(hang.after[1], /Sau 2 video đã có booking.*Sau 5 video đầu.*gần 400.*hơn 330K views/);
+  assert.equal(hang.after[2], 'Có video hơn 700K và hơn 500K views, các video khác đều viral từ 20K - 170K views.');
+  assert.equal(hang.metrics[0].value, '714,8K');
+  assert.equal(hang.metrics[1].value, '3.000+');
 });
 
 test('Ngoc Lien personal channel results stay separate from the spa channel', () => {
@@ -82,6 +89,107 @@ function storyHelper(name, context) {
   vm.runInNewContext(helper, context);
   return context[name];
 }
+
+test('tab overlap state is enabled only while the mobile strip overlaps the card', () => {
+  let overlapping;
+  let card = { top: 196, bottom: 1500 };
+  const context = {
+    storyMobileLayout: { matches: true },
+    storyArticle: { getBoundingClientRect: () => card },
+    storyTabsShell: {
+      getBoundingClientRect: () => ({ top: 69, bottom: 196 }),
+      classList: { toggle(name, value) { assert.equal(name, 'is-overlapping'); overlapping = value; } }
+    }
+  };
+  const update = storyHelper('updateStoryTabSurface', context);
+  update();
+  assert.equal(overlapping, false, 'normal card placement keeps the original backgrounds');
+  card.top = 195.6;
+  update();
+  assert.equal(overlapping, false, 'fractional alignment must not trigger the white state');
+  card.top = 150;
+  update();
+  assert.equal(overlapping, true, 'scrolling content under the strip enables the overlap surface state');
+  card.top = 220;
+  update();
+  assert.equal(overlapping, false, 'scrolling back restores the original backgrounds');
+  card = { top: -1400, bottom: 68 };
+  update();
+  assert.equal(overlapping, false, 'leaving the card clears the surface state');
+  card = { top: 100, bottom: 1000 };
+  context.storyMobileLayout.matches = false;
+  update();
+  assert.equal(overlapping, false, 'desktop never gains the overlapping state');
+});
+
+test('tab overlap measurements coalesce scroll bursts and can run again next frame', () => {
+  const frames = [];
+  let updates = 0;
+  const context = { storySurfaceFrame: null, window: { requestAnimationFrame(callback) { frames.push(callback); return frames.length; } }, updateStoryTabSurface() { updates++; } };
+  const schedule = storyHelper('scheduleStoryTabSurface', context);
+  schedule(); schedule(); schedule();
+  assert.equal(frames.length, 1);
+  frames[0]();
+  assert.equal(updates, 1);
+  schedule();
+  assert.equal(frames.length, 2);
+});
+
+test('manual previous/next pauses autoplay across case changes until the active tab explicitly resumes it', () => {
+  const shown = [];
+  let reveals = 0;
+  let updates = 0;
+  const context = {
+    stories, selectedStory: 1, manuallyPaused: false,
+    showStory(index) { context.selectedStory = index; shown.push(index); },
+    revealStoryStart() { reveals++; },
+    updateStoryPlayback() { updates++; }
+  };
+  const select = storyHelper('selectStory', context);
+  select(2, true);
+  assert.equal(context.manuallyPaused, true);
+  select(1, true);
+  assert.equal(context.manuallyPaused, true);
+  select(4);
+  assert.equal(context.manuallyPaused, true, 'another case tab must not re-enable autoplay');
+  select(4);
+  assert.equal(context.manuallyPaused, false, 'the active tab is the explicit resume action');
+  select(3);
+  assert.equal(context.manuallyPaused, false);
+  assert.deepEqual(shown, [2, 1, 4, 3]);
+  assert.equal(reveals, 4, 'only explicit case changes reveal the reading start');
+  assert.equal(updates, 1);
+  select(-1, true);
+  select(stories.length, true);
+  assert.equal(context.manuallyPaused, false, 'invalid navigation must not pause or change the current case');
+  assert.equal(context.selectedStory, 3);
+});
+
+test('manual mobile navigation lands below the measured header and sticky strip without scrolling desktop', () => {
+  const scrolls = [];
+  const context = {
+    storyMobileLayout: { matches: true },
+    storyArticle: { getBoundingClientRect: () => ({ top: -850 }) },
+    storySiteHeader: { getBoundingClientRect: () => ({ height: 69 }) },
+    storyTabsShell: { getBoundingClientRect: () => ({ height: 128 }) },
+    getComputedStyle: () => ({ marginBottom: '0px' }),
+    motionPreference: { matches: false },
+    window: { scrollY: 2200, scrollTo(value) { scrolls.push(value); } }
+  };
+  const reveal = storyHelper('revealStoryStart', context);
+  reveal();
+  assert.equal(scrolls[0].top, 1153);
+  assert.equal(scrolls[0].behavior, 'smooth');
+  context.storyMobileLayout.matches = false;
+  reveal();
+  assert.equal(scrolls.length, 1);
+  context.storyMobileLayout.matches = true;
+  context.motionPreference.matches = true;
+  context.window.scrollY = 0;
+  reveal();
+  assert.equal(scrolls[1].top, 0);
+  assert.equal(scrolls[1].behavior, 'instant');
+});
 
 test('switching between single photos, two channels and video restores media visibility and labels', () => {
   const image = () => ({ removeAttribute(name) { delete this[name]; } });
@@ -193,6 +301,6 @@ test('title highlighting keeps copy as text and clears the previous emphasis', (
 });
 
 test('reported peaks and follower figures retain their source units', () => {
-  assert.deepEqual(stories.map(s => s.metrics[0].value), ['21,5 triệu', '1,5 triệu', '1,8 triệu', '1,1 triệu', '1,1 triệu']);
-  assert.deepEqual(stories.map(s => s.metrics[1].value), ['23K+', '11,7K+', '10K+', '6.600+', '4.100+']);
+  assert.deepEqual(stories.map(s => s.metrics[0].value), ['21,5 triệu', '1,5 triệu', '1,8 triệu', '714,8K', '1,1 triệu']);
+  assert.deepEqual(stories.map(s => s.metrics[1].value), ['23K+', '11,7K+', '10K+', '3.000+', '4.100+']);
 });

@@ -11,7 +11,7 @@ window.membershipContent = {
   ],
   stories: [
     {
-      "label": "Chân gà sốt Thái",
+      "label": "Quán ăn - F&B",
       "name": "Chân gà sốt Thái 321 Lĩnh Nam",
       "title": "Từ lẹt đẹt vài trăm view, cho đến chuỗi video triệu views và mở được thêm cơ sở mới",
       "before": "Quán chân gà nhỏ ở Lĩnh Nam, chưa từng có video viral, chưa hiểu vì sao có video nhiều view, có video thì không.",
@@ -45,16 +45,18 @@ window.membershipContent = {
       "videoId": "7675332986690129170"
     },
     {
-      "label": "Lan Mỡ Tỏi",
+      "label": "Ẩm thực",
       "name": "Lan Mỡ Tỏi",
       "title": "Từ kênh chỉ đơn thuần có view, đến kênh tạo ra chuyển đổi và được nhãn hàng booking.",
-      "before": "Kênh “Lan Lém Lỉnh” đã có gần 6.000 người theo dõi, người xem đã gọi Lan là “bà hoàng mỡ tỏi” nhưng chính Lan lại chưa biết biến điểm riêng này thành nhận diện, chưa biết cách chuyển đổi và chưa được các brand “để mắt” booking.",
+      "before": "Kênh “Lan Lém Lỉnh” đã có gần 6.000 người theo dõi nhưng chưa có điểm nhận diện riêng, chưa biết cách chuyển đổi và chưa được các brand “để mắt” booking.",
       "after": [
-        "Được Duy Muối tư vấn bám vào “mỡ tỏi” trước khi vào Membership; sau đó Team tiếp tục tư vấn chuyển đổi và booking. Đổi tên thành “Lan Mỡ Tỏi”, lặp lại nhân vật chủ tạp hóa nửa đêm ăn vụng qua series “100 món với mỡ tỏi”.",
+        "Được Duy Muối tư vấn bám vào key \"mỡ tỏi\" và mở đầu kiểu \"lén lút\" theo 38 kế trong MBS -> Đổi tên thành “Lan Mỡ Tỏi”, series viral chủ tạp hóa nửa đêm ăn vụng “100 món với mỡ tỏi”",
         "Có 4 video trên 1 triệu views, cao nhất 1,5 triệu; nhiều video đạt 900K - 990K views. Kênh tăng từ gần 6.000 lên 11,7K+ người theo dõi.",
         "Biết cách đưa sản phẩm, nhãn hàng vào video để tạo chuyển đổi và nhận được booking."
       ],
       "afterHighlights": [
+        "key \"mỡ tỏi\"",
+        "mở đầu kiểu \"lén lút\"",
         "Đổi tên thành “Lan Mỡ Tỏi”",
         "4 video trên 1 triệu views",
         "11,7K+ người theo dõi",
@@ -77,7 +79,7 @@ window.membershipContent = {
       "titleHighlight": "tạo ra chuyển đổi và được nhãn hàng booking"
     },
     {
-      "label": "Phạm Phương",
+      "label": "Tập luyện - Sức khỏe",
       "name": "Phạm Phương",
       "title": "Từ một người tự ti ngoại hình, cho đến HLV fitness cho nữ giới, có khách coaching",
       "before": "Làm nhiều kênh nhưng nội dung lộn xộn, video chỉ vài trăm view, chưa xác định được hướng đi cụ thể, khó làm video đều đặn.",
@@ -110,41 +112,42 @@ window.membershipContent = {
       "titleHighlight": "HLV fitness cho nữ giới, có khách coaching"
     },
     {
-      "label": "Du học Đài Loan cô Huế",
-      "name": "Du học Đài Loan cô Huế",
-      "title": "Từ nội dung lan man, cho đến video 1,1 triệu views, lượng khách nhắn tư vấn tăng",
-      "before": "Trước đó kênh đã có video gần 800K views nhưng nội dung chưa tập trung, lẫn với chủ đề kết hôn Việt - Đài. Chưa nhắm đúng nhóm đối tượng có khả năng chi trả và tạo ra chuyển đổi.",
+      "label": "Thời trang",
+      "name": "Hằng Mi Nhon",
+      "title": "Từ kênh mới hoàn toàn, đến video hơn 700K views và nhận booking thời trang",
+      "before": "Sau sinh tăng gần 30kg, tự ti ngoại hình, chưa biết cách vừa xây thương hiệu cá nhân vừa làm affiliate.",
       "after": [
-        "Được Team định hướng chỉ tập trung chủ đề du học, áp dụng nội dung gần tiền nhắm đúng nhóm đối tượng phụ huynh và học sinh.",
-        "Sau khoảng một tháng, video POV kiểm tra ký túc xá đạt khoảng 627K views, video cùng format khoảng 156K. Lượng khách nhắn tư vấn du học tăng.",
-        "Kênh có video cao nhất 1,1 triệu views và đạt 6.600+ người theo dõi."
+        "Được Team định hướng chủ đề và nội dung, đưa sản phẩm vào câu chuyện.",
+        "Sau 2 video đã có booking. Sau 5 video đầu, kênh có gần 400 người theo dõi và một video đạt hơn 330K views.",
+        "Có video hơn 700K và hơn 500K views, các video khác đều viral từ 20K - 170K views."
       ],
       "afterHighlights": [
-        "chủ đề du học",
-        "nội dung gần tiền",
-        "627K views",
-        "Lượng khách nhắn tư vấn du học tăng",
-        "1,1 triệu views",
-        "6.600+ người theo dõi"
+        "định hướng chủ đề và nội dung",
+        "đưa sản phẩm vào câu chuyện",
+        "Sau 2 video đã có booking",
+        "gần 400 người theo dõi",
+        "hơn 330K views",
+        "hơn 700K và hơn 500K views",
+        "viral từ 20K - 170K views"
       ],
       "metrics": [
         {
           "label": "Video nổi bật",
-          "value": "1,1 triệu",
+          "value": "714,8K",
           "unit": "lượt xem"
         },
         {
           "label": "Người theo dõi",
-          "value": "6.600+",
+          "value": "3.000+",
           "unit": "trên TikTok"
         }
       ],
       "beforeImage": null,
-      "afterImage": "./assets/du-hoc-dai-loan-co-hue.webp",
-      "titleHighlight": "video 1,1 triệu views, lượng khách nhắn tư vấn tăng"
+      "afterImage": "./assets/hang-mi-nhon.webp",
+      "titleHighlight": "video hơn 700K views và nhận booking thời trang"
     },
     {
-      "label": "Ngọc Liên nuôi chó mèo",
+      "label": "Thú cưng",
       "name": "Ngọc Liên nuôi chó mèo",
       "title": "Từ chỉ dùng TikTok chơi chơi, đến video 1,1 triệu views, có chuyển đổi và có nhãn hàng booking",
       "before": "Ban đầu chủ yếu đăng cảnh thú cưng dễ thương và nội dung spa chung chung, với vài trăm đến vài nghìn lượt xem, chưa chuyển đổi thành khách hàng thực tế.",

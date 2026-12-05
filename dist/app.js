@@ -215,8 +215,13 @@ if (stories.length && [storySelectors, storyTitle, storyMetrics, storyProfileNam
   let sectionVisible = false;
   let progressAnimation = null;
   let storyVideoPlaying = false;
-  const storyDuration = 10000;
+  const storyDuration = 15000;
   const motionPreference = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  const storyMobileLayout = window.matchMedia("(max-width: 900px)");
+  const storyArticle = $("#member-story");
+  const storySiteHeader = $(".site-header");
+  const storyTabsShell = $(".story-tabs-shell") || storySelectors;
+  let storySurfaceFrame = null;
   const storyButtons = stories.map((story, index) => {
     const button = document.createElement("button");
     button.type = "button";
@@ -280,15 +285,49 @@ if (stories.length && [storySelectors, storyTitle, storyMetrics, storyProfileNam
     }
   }
 
-  function selectStory(index) {
+  function selectStory(index, pauseAutoplay = false) {
     if (index < 0 || index >= stories.length) return;
+    if (pauseAutoplay) manuallyPaused = true;
     if (index === selectedStory) {
-      manuallyPaused = !manuallyPaused;
+      if (!pauseAutoplay) manuallyPaused = !manuallyPaused;
       updateStoryPlayback();
     } else {
-      manuallyPaused = false;
       showStory(index);
+      revealStoryStart();
     }
+  }
+
+  function measureStoryHeader() {
+    const height = Math.ceil(storySiteHeader?.getBoundingClientRect().height || 0);
+    storyTabsShell.style.setProperty("--story-nav-top", `${height}px`);
+    updateStoryTabSurface();
+  }
+
+  function updateStoryTabSurface() {
+    let overlapping = false;
+    if (storyMobileLayout.matches && storyArticle) {
+      const strip = storyTabsShell.getBoundingClientRect();
+      const card = storyArticle.getBoundingClientRect();
+      overlapping = card.top < strip.bottom - 1 && card.bottom > strip.top + 1;
+    }
+    storyTabsShell.classList.toggle("is-overlapping", overlapping);
+  }
+
+  function scheduleStoryTabSurface() {
+    if (storySurfaceFrame !== null) return;
+    storySurfaceFrame = window.requestAnimationFrame(() => {
+      storySurfaceFrame = null;
+      updateStoryTabSurface();
+    });
+  }
+
+  function revealStoryStart() {
+    if (!storyMobileLayout.matches || !storyArticle) return;
+    const headerHeight = storySiteHeader?.getBoundingClientRect().height || 0;
+    const stripHeight = storyTabsShell.getBoundingClientRect().height;
+    const gap = Number.parseFloat(getComputedStyle(storyTabsShell).marginBottom) || 0;
+    const top = window.scrollY + storyArticle.getBoundingClientRect().top - headerHeight - stripHeight - gap;
+    window.scrollTo({ top: Math.max(0, top), behavior: motionPreference?.matches ? "instant" : "smooth" });
   }
 
   function revealStorySelector() {
@@ -419,11 +458,19 @@ if (stories.length && [storySelectors, storyTitle, storyMetrics, storyProfileNam
     storyNext.disabled = index === stories.length - 1;
     revealStorySelector();
     updateStoryPlayback();
+    updateStoryTabSurface();
   }
 
   storySelectors.replaceChildren(...storyButtons);
-  storyPrevious.addEventListener("click", () => selectStory(selectedStory - 1));
-  storyNext.addEventListener("click", () => selectStory(selectedStory + 1));
+  storyPrevious.addEventListener("click", () => selectStory(selectedStory - 1, true));
+  storyNext.addEventListener("click", () => selectStory(selectedStory + 1, true));
+  measureStoryHeader();
+  if (storySiteHeader && "ResizeObserver" in window) {
+    const storyHeaderObserver = new ResizeObserver(measureStoryHeader);
+    storyHeaderObserver.observe(storySiteHeader);
+  }
+  window.addEventListener("resize", measureStoryHeader);
+  window.addEventListener("scroll", scheduleStoryTabSurface, { passive: true });
   window.addEventListener("message", onStoryVideoMessage);
   document.addEventListener("visibilitychange", updateStoryPlayback);
   if (motionPreference) {
